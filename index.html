@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+  >
+  <meta name="description" content="Accessible community platform to report, track, and resolve local neighborhood infrastructure issues.">
+  <title>CivicPulse | Neighborhood Issue Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-layout">
+    <div class="brand">
+      <h1>CivicPulse</h1>
+      <p class="subtitle">Neighborhood Infrastructure & Safety Issue Tracker</p>
+    </div>
+    <nav aria-label="Primary actions" class="header-actions">
+      <div class="role-switcher">
+        <label for="role-select" class="role-label">View As</label>
+        <select id="role-select" name="role">
+          <option value="citizen" selected>Citizen</option>
+          <option value="company">Company</option>
+        </select>
+      </div>
+      <a href="#report-section" class="btn btn-primary">Report an Issue</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="container main-grid">
+  <!-- Community Impact Summary -->
+<section aria-labelledby="stats-heading" class="stats-section">
+<h2 id="stats-heading" class="visually-hidden">Neighborhood Issue Summary</h2>
+<ul class="stats-list" id="stats-container">
+  <li class="stat-card">
+    <span class="stat-label">Total Reports</span>
+    <strong class="stat-value" id="stat-total">0</strong>
+  </li>
+  <li class="stat-card">
+    <span class="stat-label">Open Issues</span>
+    <strong class="stat-value stat-open" id="stat-open">0</strong>
+  </li>
+  <li class="stat-card">
+    <span class="stat-label">In Progress</span>
+    <strong class="stat-value stat-progress" id="stat-progress">0</strong>
+  </li>
+  <li class="stat-card">
+    <span class="stat-label">Resolved</span>
+    <strong class="stat-value stat-resolved" id="stat-resolved">0</strong>
+  </li>
+</ul>
+</section>
+
+<!-- Report Submission Form -->
+  <section id="report-section" aria-labelledby="form-heading" class="card form-section">
+    <h2 id="form-heading">Submit a Community Report</h2>
+    <p class="section-desc">All fields marked with <abbr title="required">*</abbr> are required.</p>
+
+    <form id="issue-form" novalidate>
+      <div class="form-group">
+        <label for="issue-title">Issue Title <abbr title="required">*</abbr></label>
+        <input
+          type="text"
+          id="issue-title"
+          name="title"
+          required
+          minlength="5"
+          maxlength="80"
+          placeholder="e.g., Broken streetlight on Elm Ave"
+          aria-describedby="title-error"
+        >
+        <p id="title-error" class="error-msg" role="alert" hidden></p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="issue-category">Category <abbr title="required">*</abbr></label>
+          <select id="issue-category" name="category" required aria-describedby="category-error">
+            <option value="">Select a category...</option>
+            <option value="Road & Sidewalk">Road & Sidewalk</option>
+            <option value="Street Lighting">Street Lighting</option>
+            <option value="Water & Drainage">Water & Drainage</option>
+            <option value="Sanitation & Parks">Sanitation & Parks</option>
+          </select>
+          <p id="category-error" class="error-msg" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="issue-priority">Priority Level <abbr title="required">*</abbr></label>
+          <select id="issue-priority" name="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High (Safety Hazard)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="issue-location">Street / Intersection <abbr title="required">*</abbr></label>
+        <input
+          type="text"
+          id="issue-location"
+          name="location"
+          required
+          minlength="4"
+          maxlength="100"
+          placeholder="e.g., Corner of 4th St & Oak Blvd"
+          aria-describedby="location-error"
+        >
+        <p id="location-error" class="error-msg" role="alert" hidden></p>
+      </div>
+
+      <div class="form-group">
+        <label for="issue-description">Detailed Description <abbr title="required">*</abbr></label>
+        <textarea
+          id="issue-description"
+          name="description"
+          rows="3"
+          required
+          minlength="10"
+          maxlength="300"
+          placeholder="Describe the issue and any potential hazards to pedestrians or drivers..."
+          aria-describedby="description-error"
+        ></textarea>
+        <p id="description-error" class="error-msg" role="alert" hidden></p>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Publish Report</button>
+        <button type="button" id="reset-demo-btn" class="btn btn-secondary">Reset Sample Data</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Live Feed & Filter Controls -->
+  <section aria-labelledby="feed-heading" class="feed-section">
+    <header class="feed-header">
+      <h2 id="feed-heading">Community Issue Feed</h2>
+
+      <div class="controls-bar" role="region" aria-label="Filter and search issues">
+        <div class="search-group">
+          <label for="search-input" class="visually-hidden">Search issues by keyword or street</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search by street or keyword..."
+          >
+        </div>
+
+        <div class="filter-group" id="status-filters" role="group" aria-label="Filter by status">
+          <button type="button" class="filter-btn active" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="Open" aria-pressed="false">Open</button>
+          <button type="button" class="filter-btn" data-filter="In Progress" aria-pressed="false">In Progress</button>
+          <button type="button" class="filter-btn" data-filter="Resolved" aria-pressed="false">Resolved</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live status announcement for screen readers -->
+    <p id="live-status" class="status-banner" role="status" aria-live="polite"></p>
+
+    <!-- Dynamic Issue Cards Container -->
+    <div id="issues-list" class="issues-grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>CivicPulse Community Portal.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
