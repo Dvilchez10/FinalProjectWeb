@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ISS-1001",
+    "title": "Deep pothole near crosswalk",
+    "category": "Road & Sidewalk",
+    "priority": "High",
+    "location": "Maple Ave & 12th Street",
+    "description": "Large asphalt crater right on the pedestrian crossing lane. Collects rainwater and poses a hazard to cyclists and cars.",
+    "status": "Open",
+    "upvotes": 14,
+    "createdAt": "2026-11-28T09:15:00Z"
+  },
+  {
+    "id": "ISS-1002",
+    "title": "Flickering street lamp outside community library",
+    "category": "Street Lighting",
+    "priority": "Medium",
+    "location": "420 Cedar Boulevard",
+    "description": "Pole #18 flickers continuously after sunset, leaving the north sidewalk poorly illuminated.",
+    "status": "In Progress",
+    "upvotes": 8,
+    "createdAt": "2026-11-29T18:40:00Z"
+  },
+  {
+    "id": "ISS-1003",
+    "title": "Clogged storm drain causing curb flooding",
+    "category": "Water & Drainage",
+    "priority": "High",
+    "location": "Pine Street & 3rd Ave",
+    "description": "Leaves and debris are blocking the storm grate. Heavy rain causes water to pool across the corner ramp.",
+    "status": "Open",
+    "upvotes": 19,
+    "createdAt": "2026-11-30T14:10:00Z"
+  },
+  {
+    "id": "ISS-1004",
+    "title": "Overflowing recycling bin at Oakridge Park",
+    "category": "Sanitation & Parks",
+    "priority": "Low",
+    "location": "Oakridge Park East Entrance",
+    "description": "Public recycling container has reached full capacity after the weekend community event.",
+    "status": "Resolved",
+    "upvotes": 5,
+    "createdAt": "2026-11-25T11:00:00Z"
+  }
+]
